@@ -1,0 +1,46 @@
+name: Nouveautés du site
+
+# À chaque release publiée (ou corrigée), le site reprend sa version et ses nouveautés.
+on:
+  release:
+    types: [released, edited, deleted]
+  # Bouton « Run workflow », pour relancer à la main.
+  workflow_dispatch:
+
+permissions:
+  contents: write   # enregistrer index.html
+  pages: write      # demander la mise en ligne
+
+concurrency:
+  group: site-nouveautes
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Mettre à jour la page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/releases/latest" > "$RUNNER_TEMP/release.json"
+          python .github/scripts/nouveautes.py "$RUNNER_TEMP/release.json" index.html
+
+      - name: Enregistrer et mettre en ligne
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- index.html; then
+            echo "Rien à changer."
+            exit 0
+          fi
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git commit -m "Site : nouveautés de la dernière version" -- index.html
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # Un envoi fait par ce robot ne relance pas GitHub Pages tout seul.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

@@ -133,7 +133,6 @@
     width: 100%; border-radius: 20px; border: 1px solid var(--line); display: block;
     box-shadow: 0 8px 24px rgba(8,38,31,.08);
   }
-  .shots-new { margin-top: 28px; }
   .shots figcaption { font-size: 13px; color: var(--grey); margin-top: 10px; text-align: center; }
 
   ol.steps { counter-reset: step; list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
@@ -155,6 +154,11 @@
   details[open] { border-color: #C9DDD2; }
   summary { cursor: pointer; font-weight: 600; }
   details p { color: var(--grey); margin: 10px 0 0; }
+
+  .fixes { margin-top: 18px; }
+  .fixes ul { margin: 10px 0 0; padding-left: 20px; color: var(--grey); font-size: 15px; }
+  .fixes li { margin-bottom: 6px; }
+  .more { margin: 18px 0 0; font-size: 15px; }
 
   footer { background: var(--forest); color: #b9d2c6; padding: 48px 0 28px; font-size: 15px; }
   footer a { color: #cfe6da; text-decoration: none; }
@@ -225,7 +229,7 @@
          href="https://github.com/melangloirebemba-sudo/equilibre/releases/latest/download/equilibre.apk">
         Télécharger l'APK
       </a>
-      <p class="meta" id="release-info">Android 7.0 ou plus récent, environ 28 Mo, une application complètement gratuite</p>
+      <p class="meta" id="release-info"><!-- auto:version -->Android 7.0 ou plus récent, environ 28 Mo, une application complètement gratuite<!-- /auto:version --></p>
       <p class="meta">
         L'installation échoue ou votre téléphone est ancien ? Essayez la
         <a href="https://github.com/melangloirebemba-sudo/equilibre/releases/latest/download/equilibre-32bits.apk"
@@ -315,36 +319,49 @@
   </div>
 </section>
 
+<!-- Les passages « auto » sont réécrits à chaque release par .github/workflows/site-nouveautes.yml. -->
 <section class="alt" id="nouveautes">
   <div class="wrap">
+    <!-- auto:nouveautes -->
     <h2>Nouveautés de la version 1.2.0</h2>
-    <p class="lead">Le mobile money mieux suivi, et des échéances que l'on n'oublie plus.</p>
+    <p class="lead">Publiée le 10 décembre 2026.</p>
     <div class="grid">
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/><path d="M19 5 5 19"/></svg></div>
         <h3>Frais de retrait mobile money</h3>
-        <p>Un retrait vers les espèces ajoute 3,5 % de frais, calculés pour vous. Le pourcentage se règle selon votre pays, et ces frais ne gonflent pas vos dépenses.</p>
+        <p>Un retrait vers les espèces ajoute 3,5 % de frais, calculés pour vous et corrigeables. Le pourcentage se règle dans Paramètres, Mobile money.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/><path d="M19 5 5 19"/></svg></div>
+        <h3>Frais à part</h3>
+        <p>Les frais de retrait baissent votre solde sans compter comme dépenses. Retrouvez leur total dans Mes comptes.</p>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg></div>
-        <h3>Envoyer de l'argent</h3>
-        <p>Notez la personne, le montant et les frais prélevés par l'opérateur. Le tout est compté comme dépense, avec le détail des frais.</p>
+        <h3>Envoyer de l&#x27;argent</h3>
+        <p>Touchez +, puis indiquez la personne, le montant et les frais prélevés par l&#x27;opérateur. Le tout est compté comme dépense.</p>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg></div>
         <h3>Rappels de dettes et de prêts</h3>
-        <p>Une notification la veille et le jour même, pour l'argent à récupérer comme pour les dettes à payer.</p>
+        <p>Une notification la veille et le jour même, pour l&#x27;argent à récupérer comme pour les dettes à payer.</p>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></div>
-        <h3>Mises à jour dans l'application</h3>
-        <p>Les prochaines versions se téléchargent dans Equilibre, avec une barre de progression. Après une coupure, le téléchargement reprend tout seul.</p>
+        <h3>Mises à jour dans l&#x27;application</h3>
+        <p>À partir de cette version, le téléchargement se fait dans Equilibre, avec une barre de progression. Il reprend tout seul après une coupure.</p>
       </div>
     </div>
-    <div class="shots shots-new">
-      <figure><img src="assets/ecran-7.jpg" alt="Envoi d'argent avec les frais de l'opérateur et le total débité"><figcaption>Envoyer de l'argent, frais compris</figcaption></figure>
-      <figure><img src="assets/ecran-8.jpg" alt="Page Mes comptes avec le total des frais de retrait et d'envoi"><figcaption>Total des frais mobile money</figcaption></figure>
-    </div>
+    <details class="fixes">
+      <summary>Corrections de cette version</summary>
+      <ul>
+        <li>Recherche de mise à jour plus fiable sur les réseaux mobiles. Sans internet, l&#x27;application n&#x27;affiche plus à tort que vous avez la dernière version.</li>
+        <li><b>Boutons</b> : « Nouveau compte », « Nouveau budget » et similaires : leur texte ne déborde plus.</li>
+        <li><b>Rappels désactivés</b> : Ils sont maintenant bien annulés, même ceux déjà programmés.</li>
+      </ul>
+    </details>
+    <p class="more"><a href="https://github.com/melangloirebemba-sudo/equilibre/releases/tag/v1.2.0">Lire la description complète de la version</a></p>
+    <!-- /auto:nouveautes -->
   </div>
 </section>
 
@@ -355,6 +372,8 @@
     <div class="shots">
       <figure><img src="assets/ecran-1.jpg" alt="Écran d'accueil avec le solde"><figcaption>Accueil et solde du compte</figcaption></figure>
       <figure><img src="assets/ecran-2.jpg" alt="Liste des comptes"><figcaption>Espèces, mobile money, banque</figcaption></figure>
+      <figure><img src="assets/ecran-7.jpg" alt="Envoi d'argent avec les frais de l'opérateur et le total débité"><figcaption>Envoyer de l'argent, frais compris</figcaption></figure>
+      <figure><img src="assets/ecran-8.jpg" alt="Page Mes comptes avec le total des frais de retrait et d'envoi"><figcaption>Total des frais mobile money</figcaption></figure>
       <figure><img src="assets/ecran-3.jpg" alt="Dépenses par catégorie"><figcaption>Dépenses par catégorie</figcaption></figure>
       <figure><img src="assets/ecran-4.jpg" alt="Rapport du mois"><figcaption>Rapport du mois</figcaption></figure>
       <figure><img src="assets/ecran-5.jpg" alt="Menu de l'application"><figcaption>Objectifs, budgets, comptes</figcaption></figure>
@@ -500,29 +519,6 @@
     </div>
   </div>
 </footer>
-
-<script>
-  // Affiche la version, la taille et la date réelles de la dernière release GitHub.
-  (async () => {
-    const repo = 'melangloirebemba-sudo/equilibre';
-    try {
-      const r = await fetch(`https://api.github.com/repos/${repo}/releases/latest`);
-      if (!r.ok) return;
-      const data = await r.json();
-      // Nom exact : ni la variante 32 bits, ni la version universelle ne doivent
-      // remplacer le bouton principal.
-      const apk = (data.assets || []).find(a => a.name.toLowerCase() === 'equilibre.apk');
-      if (!apk) return;
-      document.getElementById('download').href = apk.browser_download_url;
-      const mo = (apk.size / 1048576).toFixed(0);
-      const date = new Date(data.published_at).toLocaleDateString('fr-FR');
-      document.getElementById('release-info').textContent =
-        `Version ${data.tag_name}, ${mo} Mo, publiée le ${date}, Android 7.0 ou plus récent`;
-    } catch (e) {
-      /* hors ligne ou dépôt privé : on garde le texte par défaut */
-    }
-  })();
-</script>
 
 <script>
   // Menu latéral sur petit écran.

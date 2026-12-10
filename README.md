@@ -33,6 +33,27 @@ Le lien permanent vers la dernière version devient :
 https://github.com/melangloirebemba-sudo/equilibre/releases/latest/download/equilibre.apk
 ```
 
+## Mise à jour automatique du site
+
+À chaque release publiée ou modifiée, `.github/workflows/site-nouveautes.yml` réécrit dans `index.html`
+la version, la taille, la date et la partie « Nouveautés ». Comptez une à trois minutes.
+
+Le contenu vient de la description de la release. Écrivez-la ainsi :
+
+```
+## Nouveautés
+- **Titre court** : une ou deux phrases.
+
+## Corrections
+- **Titre court** : une ou deux phrases.
+
+## Quel fichier choisir
+(à partir d'ici, rien n'est repris sur le site)
+```
+
+Pour relancer à la main : onglet **Actions → Nouveautés du site → Run workflow**.
+Les captures d'écran et les autres textes du site restent à changer à la main.
+
 ## À personnaliser avant publication
 
 - Les captures d'écran sont dans `assets/ecran-1.jpg` à `ecran-6.jpg` : remplacez-les à chaque nouvelle version marquante.
