@@ -223,7 +223,7 @@
          href="https://github.com/melangloirebemba-sudo/equilibre/releases/latest/download/equilibre.apk">
         Télécharger l'APK
       </a>
-      <p class="meta" id="release-info">Android 6.0 ou plus récent, environ 28 Mo, une application complètement gratuite</p>
+      <p class="meta" id="release-info">Android 7.0 ou plus récent, environ 28 Mo, une application complètement gratuite</p>
       <p class="meta">
         L'installation échoue ou votre téléphone est ancien ? Essayez la
         <a href="https://github.com/melangloirebemba-sudo/equilibre/releases/latest/download/equilibre-32bits.apk"
@@ -474,7 +474,7 @@
       const mo = (apk.size / 1048576).toFixed(0);
       const date = new Date(data.published_at).toLocaleDateString('fr-FR');
       document.getElementById('release-info').textContent =
-        `Version ${data.tag_name}, ${mo} Mo, publiée le ${date}, Android 6.0 ou plus récent`;
+        `Version ${data.tag_name}, ${mo} Mo, publiée le ${date}, Android 7.0 ou plus récent`;
     } catch (e) {
       /* hors ligne ou dépôt privé : on garde le texte par défaut */
     }
