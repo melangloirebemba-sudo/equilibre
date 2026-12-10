@@ -24,7 +24,8 @@ L'APK ne se met **pas** dans le dépôt : il se publie dans une *Release*.
 
 1. Onglet **Releases → Draft a new release**.
 2. *Tag* : `v1.0.0`. *Title* : `Equilibre 1.0.0`.
-3. Glissez le fichier `equilibre.apk` dans la zone **Attach binaries**.
+3. Glissez `equilibre.apk`, `equilibre-32bits.apk` et `equilibre-complet.apk` dans la zone **Attach binaries**,
+   avant de publier.
 4. **Publish release**.
 
 Le lien permanent vers la dernière version devient :
@@ -50,6 +51,9 @@ Le contenu vient de la description de la release. Écrivez-la ainsi :
 ## Quel fichier choisir
 (à partir d'ici, rien n'est repris sur le site)
 ```
+
+Le même robot crée `version.json` et le joint à la release. L'application le lit pour proposer les mises à
+jour : ne le supprimez pas.
 
 Pour relancer à la main : onglet **Actions → Nouveautés du site → Run workflow**.
 Les captures d'écran et les autres textes du site restent à changer à la main.

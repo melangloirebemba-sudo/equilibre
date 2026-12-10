@@ -1,6 +1,7 @@
 name: Nouveautés du site
 
-# À chaque release publiée (ou corrigée), le site reprend sa version et ses nouveautés.
+# À chaque release publiée (ou corrigée) : version.json est joint pour l'application,
+# et le site reprend la version et ses nouveautés.
 on:
   release:
     types: [released, edited, deleted]
@@ -8,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write   # enregistrer index.html
+  contents: write   # joindre version.json et enregistrer index.html
   pages: write      # demander la mise en ligne
 
 concurrency:
@@ -22,14 +23,33 @@ jobs:
         with:
           ref: main
 
-      - name: Mettre à jour la page
+      - name: Lire la dernière release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/$GITHUB_REPOSITORY/releases/latest" > "$RUNNER_TEMP/release.json"
+
+      - name: Joindre version.json à la release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api "repos/$GITHUB_REPOSITORY/releases/latest" > "$RUNNER_TEMP/release.json"
+          etiquette=$(jq -r .tag_name "$RUNNER_TEMP/release.json")
+          mkdir -p "$RUNNER_TEMP/publie"
+          gh release download "$etiquette" -R "$GITHUB_REPOSITORY" -p version.json -D "$RUNNER_TEMP/publie" \
+            || echo "Pas encore de version.json."
+          python .github/scripts/version_json.py "$RUNNER_TEMP/release.json" "$RUNNER_TEMP/version.json" \
+            "$RUNNER_TEMP/publie/version.json"
+          if [ -f "$RUNNER_TEMP/version.json" ]; then
+            gh release upload "$etiquette" "$RUNNER_TEMP/version.json" -R "$GITHUB_REPOSITORY" --clobber
+          fi
+
+      - name: Mettre à jour la page
+        # Même si version.json a échoué : les deux sont indépendants.
+        if: ${{ !cancelled() }}
+        run: |
           python .github/scripts/nouveautes.py "$RUNNER_TEMP/release.json" index.html
 
       - name: Enregistrer et mettre en ligne
+        if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
