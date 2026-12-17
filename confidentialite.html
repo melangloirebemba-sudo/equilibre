@@ -62,7 +62,7 @@
   <h2>Lecture des SMS mobile money et saisie à la voix</h2>
   <p>
     Equilibre <b>n'a pas accès à vos SMS</b>. Il ne lit que le message que vous collez ou partagez
-    vous-même vers l'application, une fois. Ce texte est analysé sur votre téléphone et n'est envoyé nulle
+    vous-même vers l'application. Ce texte est analysé sur votre téléphone et n'est envoyé nulle
     part ; seuls les éléments de l'opération que vous enregistrez (montant, nom, date, référence) sont
     conservés.
   </p>
@@ -70,7 +70,17 @@
     La saisie à la voix utilise la <b>dictée de votre téléphone</b> (en général celle de Google). Equilibre
     n'utilise pas le micro lui-même et ne reçoit que le texte reconnu. Selon votre téléphone, la phrase peut
     être traitée par Google, selon <a href="https://policies.google.com/privacy?hl=fr">sa propre politique
-    de confidentialité</a>. Cette fonction est facultative.
+    de confidentialité</a>. Equilibre vous relit ensuite l'opération avec la voix de synthèse de votre
+    téléphone, avant de l'enregistrer. Cette fonction est facultative.
+  </p>
+  <p>
+    <b>Détection des SMS MTN et Airtel</b> (depuis la version 1.4.0, facultative et désactivée par défaut) :
+    si vous accordez à Equilibre l'« Accès aux notifications » dans les réglages d'Android, l'application
+    repère les SMS de confirmation de MobileMoney (MTN) et du 161 (Airtel) quand ils s'affichent dans vos
+    notifications. Android présente cet accès comme permettant de voir toutes les notifications : Equilibre
+    ignore toutes les autres, ne conserve que ces SMS sur votre téléphone, le temps que vous les vérifiiez,
+    et n'envoie rien nulle part. Aucune opération n'est enregistrée sans votre validation. Vous pouvez retirer
+    cet accès à tout moment dans les réglages d'Android.
   </p>
 
   <h2>3. Sauvegarde facultative sur Google Drive</h2>
@@ -111,6 +121,8 @@
       Facultative.</li>
     <li><b>Biométrie</b> (depuis la version 1.3.0) : uniquement pour le déverrouillage par empreinte, si
       vous l'activez. Facultative.</li>
+    <li><b>Accès aux notifications</b> (depuis la version 1.4.0) : uniquement pour la détection des SMS
+      MTN et Airtel, si vous l'accordez dans les réglages d'Android. Facultatif.</li>
   </ul>
   <p>
     Equilibre ne demande ni l'accès aux SMS, ni l'accès au micro, ni l'accès à vos contacts.
